@@ -33,8 +33,9 @@
 :host {
     font-family: 'Nunito', sans-serif;
     background: var(--beige);
-    height: 100%;
-    overflow: hidden;          /* container itself never scrolls */
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
 }
