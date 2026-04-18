@@ -1,0 +1,156 @@
+<app-header level="2" [score]="state.score" tagline="Mémorise bien ! 🧠"></app-header>
+
+<div class="main-layout">
+  <div class="center-zone">
+    
+    <!-- Phase de mémorisation -->
+    <div id="phaseMemorize" class="phase-panel" [class.hidden]="currentPhase !== 'memorize'">
+      <div class="phase-label" id="memorizePhaseName">{{ currentStepConfig.icon }} {{ currentStepConfig.label }}</div>
+      <div class="memorize-instruction">Regarde bien la séquence !</div>
+      
+      <div class="sequence-display" id="sequenceDisplay">
+        <div *ngFor="let item of state.sequence; let i = index" class="seq-shape" [style.animationDelay]="(i * 0.12) + 's'">
+          <app-shape-item [type]="item.shape" [color]="colorMap[item.color]" [size]="80"></app-shape-item>
+          <div class="seq-number">{{ i + 1 }}</div>
+        </div>
+      </div>
+      
+      <div class="countdown-bar-wrap">
+        <div class="countdown-bar" id="countdownBar" [style.width.%]="countdownPct"></div>
+      </div>
+      <div class="countdown-text" id="countdownText">{{ countdownText }}</div>
+
+      <button *ngIf="isReadyBtnVisible" id="btnMemorizeReady" class="btn-memorize-ready"
+              [disabled]="!isReadyBtnEnabled" [style.opacity]="isReadyBtnEnabled ? '1' : '0.35'"
+              (click)="onReadyClick()">
+        Je suis prêt(e) !
+      </button>
+    </div>
+
+    <!-- Phase de réponse -->
+    <div id="phaseAnswer" class="phase-panel" [class.hidden]="currentPhase !== 'answer'">
+      <div class="phase-label" id="answerPhaseName">{{ currentStepConfig.icon }} {{ currentStepConfig.label }}</div>
+      <div class="answer-instruction" id="answerInstruction">{{ answerInstruction }}</div>
+
+      <!-- Séquence avec trou(s) — étapes 1 & 2 -->
+      <div class="sequence-with-gaps" id="sequenceGaps" [class.hidden]="currentStepConfig.mode !== 'gaps'">
+        <ng-container *ngFor="let item of state.sequence; let i = index">
+          <div *ngIf="state.gapIndices.includes(i)" class="gap-slot" 
+               [class.filled]="state.filledGaps[i]" [attr.data-gap-idx]="i">
+            <app-shape-item *ngIf="state.filledGaps[i]" [type]="item.shape" [color]="colorMap[item.color]" [size]="60"></app-shape-item>
+            <span *ngIf="!state.filledGaps[i]">❓</span>
+            <div class="gap-label">#{{ i + 1 }}</div>
+          </div>
+          <div *ngIf="!state.gapIndices.includes(i)" class="seq-shape">
+            <app-shape-item [type]="item.shape" [color]="colorMap[item.color]" [size]="72"></app-shape-item>
+            <div class="seq-number">{{ i + 1 }}</div>
+          </div>
+        </ng-container>
+      </div>
+
+      <!-- Choix de réponse — étapes 1 & 2 -->
+      <div class="choices-grid" id="choicesGrid" [class.hidden]="currentStepConfig.mode !== 'gaps'">
+        <button *ngFor="let choice of gapChoices; let ci = index" 
+                class="choice-btn" [class.correct]="choice.correctClicked" [class.wrong]="choice.wrongClicked"
+                [style.animationDelay]="(ci * 0.07) + 's'" [disabled]="choice.disabled || areChoicesDisabled"
+                (click)="onGapChoiceClick(choice)">
+          <app-shape-item [type]="choice.shape" [color]="colorMap[choice.color]" [size]="60"></app-shape-item>
+          <div>{{ choice.label }}</div>
+        </button>
+      </div>
+
+      <!-- Séquences multiples — étape 3 -->
+      <div class="multi-sequences" id="multiSequences" [class.hidden]="currentStepConfig.mode !== 'multi-choice'">
+        <button *ngFor="let opt of multiOptions; let i = index" 
+                class="multi-seq-option" [class.correct]="opt.showCorrect" [class.wrong]="opt.showWrong"
+                [style.animationDelay]="(i * 0.08) + 's'" [disabled]="areChoicesDisabled"
+                (click)="onMultiOptionClick(opt)">
+          <div class="option-letter">{{ ['A', 'B', 'C', 'D'][i] }}</div>
+          <div class="option-shapes">
+            <app-shape-item *ngFor="let item of opt.seq" [type]="item.shape" [color]="colorMap[item.color]" [size]="48"></app-shape-item>
+          </div>
+        </button>
+      </div>
+
+      <!-- Zone de reconstruction — étape 4 -->
+      <div class="reconstruct-area" id="reconstructArea" [class.hidden]="currentStepConfig.mode !== 'reconstruct'">
+        <div class="reconstruct-bank" id="reconstructBank">
+          <div class="reconstruct-bank-label">1. Clique une forme   2. Clique un numéro</div>
+          <div *ngFor="let seqIdx of reconstructBankOrder" class="bank-shape"
+               [class.used]="state.pieceUsed[seqIdx]" [class.selected-piece]="state.selectedPieceIdx === seqIdx"
+               (click)="onBankPieceClick(seqIdx)" [style.pointerEvents]="areChoicesDisabled ? 'none' : 'auto'">
+            <app-shape-item [type]="state.sequence[seqIdx].shape" [color]="colorMap[state.sequence[seqIdx].color]" [size]="62"></app-shape-item>
+            <div class="bank-shape-label">{{ shapeLabels[state.sequence[seqIdx].shape] }} {{ state.sequence[seqIdx].color }}</div>
+          </div>
+        </div>
+        <div class="reconstruct-slots" id="reconstructSlots">
+          <div *ngFor="let _ of state.sequence; let slotIdx = index" class="recon-slot"
+               [class.filled]="state.slotContents[slotIdx] !== null"
+               [class.can-highlight]="state.selectedPieceIdx !== null"
+               [class.correct-slot]="reconstructResult[slotIdx] === 'correct'"
+               [class.wrong-slot]="reconstructResult[slotIdx] === 'wrong'"
+               (click)="onSlotClick(slotIdx)" [style.pointerEvents]="areChoicesDisabled ? 'none' : 'auto'">
+            <app-shape-item *ngIf="state.slotContents[slotIdx] !== null" 
+                            [type]="state.sequence[state.slotContents[slotIdx]].shape" 
+                            [color]="colorMap[state.sequence[state.slotContents[slotIdx]].color]" [size]="56"></app-shape-item>
+            <div class="slot-num">#{{ slotIdx + 1 }}</div>
+          </div>
+        </div>
+        <button class="btn-validate" id="btnValidate" [disabled]="!canValidateReconstruct || areChoicesDisabled" (click)="onValidateReconstruct()">
+          ✅ Valider ma séquence
+        </button>
+      </div>
+
+      <app-feedback-box #feedbackBox></app-feedback-box>
+    </div>
+  </div>
+
+  <app-instruction-card [state]="state" (onNewGame)="resetGame()">
+    <div class="sidebar-section stage-section">
+      <div class="sidebar-title">📍 Étape en cours</div>
+      <div class="stage-steps" id="stageSteps">
+        <div *ngFor="let step of stepsConfig; let i = index" class="stage-step" [class.active]="i === state.step">
+          <div class="step-num">{{ i + 1 }}</div>
+          <div class="step-label">{{ step.label }}</div>
+          <div class="step-progress">
+            <span *ngFor="let _ of getDummyArray(3); let roundIdx = index" class="step-dot"
+                  [class.filled]="i < state.step || (i === state.step && roundIdx < state.correctThisStep)"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </app-instruction-card>
+</div>
+
+<!-- OVERLAY PAUSE -->
+<div class="pause-overlay" *ngIf="isPauseVisible">
+  <div class="pause-card">
+    <div class="pause-icon">{{ currentPauseMessage.icon }}</div>
+    <div class="pause-title">{{ currentPauseMessage.title }}</div>
+    <div class="pause-sub">{{ currentPauseMessage.sub }}</div>
+    <div class="pause-breathe">Respire doucement…</div>
+    <button class="btn-resume" (click)="resumeFromPause()">▶ Je suis prêt(e) !</button>
+  </div>
+</div>
+
+<!-- OVERLAY FIN DE SESSION -->
+<div class="pause-overlay" *ngIf="isEndVisible">
+  <div class="pause-card end-card">
+    <div class="end-fireworks">
+      <div *ngFor="let c of endConfettis" class="end-confetti"
+           [style.left.%]="c.left" [style.background]="c.bg"
+           [style.animationDuration]="c.dur" [style.animationDelay]="c.del"
+           [style.borderRadius]="c.br">
+      </div>
+    </div>
+    <div class="pause-icon">🏆</div>
+    <div class="pause-title">Bravo, tu as fini !</div>
+    <div class="pause-sub">Tu as mémorisé toutes les séquences — tu es un(e) champion(ne) !</div>
+    <div class="end-stats">
+      <div class="end-stat">⭐ <span>{{ state.correct }}</span> bonnes réponses</div>
+      <div class="end-stat">🔥 Meilleure série : <span>{{ bestStreak }}</span></div>
+      <div class="end-stat">🎯 Score : <span>{{ state.score }}</span></div>
+    </div>
+    <button class="btn-resume btn-end-replay" (click)="resetGame()">🔄 Rejouer !</button>
+  </div>
+</div>

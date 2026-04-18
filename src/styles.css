@@ -1,0 +1,27 @@
+/* You can add global styles to this file, and also import other style files */
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --beige:    #fdf6ee;
+  --caramel:  #c8874a;
+  --brown:    #6b3f1f;
+  --cream:    #fffaf3;
+  --mid:      #f0e0c8;
+  --soft:     #9c6b3c;
+}
+
+html, body {
+  height: 100%;
+  overflow: auto;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--beige);
+  position: relative;
+}

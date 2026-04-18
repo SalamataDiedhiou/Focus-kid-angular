@@ -1,0 +1,396 @@
+<header class="topbar">
+  <div class="topbar-left">
+    <div class="logo">
+      <span class="logo-icon"></span>
+      <span class="logo-text">FocusKid</span>
+    </div>
+  </div>
+  <div class="topbar-center">
+    <h1 class="page-title">Tableau de configuration</h1>
+  </div>
+  <div class="topbar-right">
+    <button class="btn btn-ghost" (click)="goBack()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M19 12H5M12 5l-7 7 7 7"/>
+      </svg>
+      Retour
+    </button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="sidebar">
+    <div class="card patient-card">
+      <div class="patient-avatar">
+        <span>AM</span>
+        <div class="avatar-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+          </svg>
+        </div>
+      </div>
+      <div class="patient-name">Adam Moreau</div>
+      <div class="patient-meta">
+        <span class="chip chip-blue">CE2 · 8 ans</span>
+        <span class="chip chip-orange">Inattention</span>
+      </div>
+      <div class="divider"></div>
+      <div class="info-block">
+        <div class="info-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+          Objectif de séance
+        </div>
+        <p class="info-text">Améliorer l'attention visuelle et réduire les erreurs impulsives.</p>
+      </div>
+      <div class="divider"></div>
+      <div class="info-label" style="margin-bottom:14px">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+        </svg>
+        Dernière séance
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value stat-green">78%</div>
+          <div class="stat-label">Score</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value stat-red">6</div>
+          <div class="stat-label">Erreurs</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value stat-blue">4.2s</div>
+          <div class="stat-label">Tps moyen</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="info-label" style="margin-bottom:12px">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+        Progression (7 derniers jours)
+      </div>
+      <div class="mini-chart">
+        <div class="bar-wrap"><div class="bar" style="height:55%"><span>55</span></div></div>
+        <div class="bar-wrap"><div class="bar" style="height:62%"><span>62</span></div></div>
+        <div class="bar-wrap"><div class="bar" style="height:70%"><span>70</span></div></div>
+        <div class="bar-wrap"><div class="bar" style="height:65%"><span>65</span></div></div>
+        <div class="bar-wrap"><div class="bar" style="height:75%"><span>75</span></div></div>
+        <div class="bar-wrap"><div class="bar" style="height:72%"><span>72</span></div></div>
+        <div class="bar-wrap active"><div class="bar" style="height:78%"><span>78</span></div></div>
+      </div>
+      <div class="chart-days">
+        <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+      </div>
+    </div>
+  </aside>
+
+  <section class="content">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon card-icon-blue">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/>
+          </svg>
+        </div>
+        <h2>Paramètres généraux</h2>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+            Niveau du jeu
+          </label>
+          <div class="select-wrap">
+            <select [(ngModel)]="config.niveau">
+              <option value="niveau1">Niveau 1 – Clic ciblé</option>
+              <option value="niveau2">Niveau 2 – Mémorisation</option>
+              <option value="niveau3">Niveau 3 – Double contrainte</option>
+            </select>
+            <svg class="select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="field">
+          <label>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+            Mode de jeu
+          </label>
+          <div class="select-wrap">
+            <select [(ngModel)]="config.mode">
+              <option value="libre">Mode libre</option>
+              <option value="progressif">Mode progressif</option>
+            </select>
+            <svg class="select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon card-icon-purple">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </div>
+        <h2>Difficulté & Durée</h2>
+      </div>
+
+      <div class="field">
+        <label>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          Temps de réponse
+          <span class="range-value">{{ config.tempsReponse }}</span><span class="range-unit">s</span>
+        </label>
+        <div class="range-track">
+          <input type="range" min="3" max="15" [(ngModel)]="config.tempsReponse" />
+          <div class="range-fill" [style.width.%]="getPct(config.tempsReponse, 3, 15)"></div>
+        </div>
+        <div class="range-bounds"><span>3s</span><span>15s</span></div>
+      </div>
+
+      <div class="field">
+        <label>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          Durée de la partie
+          <span class="range-value">{{ config.dureePartie }}</span><span class="range-unit">min</span>
+        </label>
+        <div class="range-track">
+          <input type="range" min="1" max="10" [(ngModel)]="config.dureePartie" />
+          <div class="range-fill" [style.width.%]="getPct(config.dureePartie, 1, 10)"></div>
+        </div>
+        <div class="range-bounds"><span>1 min</span><span>10 min</span></div>
+      </div>
+
+      <div class="grid-3">
+        <div class="field">
+          <label>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="12" cy="12" r="10"/>
+            </svg>
+            Taille des éléments
+            <span class="range-value">{{ config.tailleElements }}</span>
+          </label>
+          <div class="range-track">
+            <input type="range" min="1" max="5" [(ngModel)]="config.tailleElements" />
+            <div class="range-fill" [style.width.%]="getPct(config.tailleElements, 1, 5)"></div>
+          </div>
+          <div class="range-bounds"><span>1</span><span>5</span></div>
+        </div>
+        <div class="field">
+          <label>
+            Nombre de parties
+            <span class="range-value">{{ config.nbParties }}</span>
+          </label>
+          <div class="range-track">
+            <input type="range" min="1" max="10" [(ngModel)]="config.nbParties" />
+            <div class="range-fill" [style.width.%]="getPct(config.nbParties, 1, 10)"></div>
+          </div>
+          <div class="range-bounds"><span>1</span><span>10</span></div>
+        </div>
+        <div class="field repartition-field">
+          <label>Répartition des formes</label>
+          <div class="repartition-info" [style.color]="isRepartitionValid ? (config.nbElements === totalFormes ? '#10b981' : '') : '#ef4444'">
+            Total choisi : <strong>{{ totalFormes }}</strong> / Total autorisé : <strong>{{ config.nbElements }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 8px;">
+        <div class="field">
+          <label>Triangles <span class="range-value">{{ config.nbTriangles }}</span></label>
+          <div class="range-track">
+            <input type="range" min="0" max="8" [(ngModel)]="config.nbTriangles" />
+            <div class="range-fill" [style.width.%]="getPct(config.nbTriangles, 0, 8)"></div>
+          </div>
+          <div class="range-bounds"><span>0</span><span>8</span></div>
+        </div>
+        <div class="field">
+          <label>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+              <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+            </svg>
+            Éléments simultanés
+            <span class="range-value">{{ config.nbElements }}</span>
+          </label>
+          <div class="range-track">
+            <input type="range" min="2" max="8" [(ngModel)]="config.nbElements" />
+            <div class="range-fill" [style.width.%]="getPct(config.nbElements, 2, 8)"></div>
+          </div>
+          <div class="range-bounds"><span>2</span><span>8</span></div>
+        </div>
+        <div class="field">
+          <label>Cercles <span class="range-value">{{ config.nbCercles }}</span></label>
+          <div class="range-track">
+            <input type="range" min="0" max="8" [(ngModel)]="config.nbCercles" />
+            <div class="range-fill" [style.width.%]="getPct(config.nbCercles, 0, 8)"></div>
+          </div>
+          <div class="range-bounds"><span>0</span><span>8</span></div>
+        </div>
+        <div class="field">
+          <label>Rectangles <span class="range-value">{{ config.nbRectangles }}</span></label>
+          <div class="range-track">
+            <input type="range" min="0" max="8" [(ngModel)]="config.nbRectangles" />
+            <div class="range-fill" [style.width.%]="getPct(config.nbRectangles, 0, 8)"></div>
+          </div>
+          <div class="range-bounds"><span>0</span><span>8</span></div>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:8px">
+        <label>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          Vitesse d'apparition
+        </label>
+        <div class="speed-toggle">
+          <button class="speed-btn" [class.active]="config.vitesse === 'lente'" (click)="config.vitesse = 'lente'">🐢 Lente</button>
+          <button class="speed-btn" [class.active]="config.vitesse === 'moyenne'" (click)="config.vitesse = 'moyenne'">🚶 Moyenne</button>
+          <button class="speed-btn" [class.active]="config.vitesse === 'rapide'" (click)="config.vitesse = 'rapide'">🚀 Rapide</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon card-icon-green">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+        </div>
+        <h2>Module sonore</h2>
+      </div>
+      <div class="toggle-list">
+        <label class="toggle-item">
+          <div class="toggle-info">
+            <span class="toggle-icon">📢</span>
+            <div><div class="toggle-title">Lecture audio des consignes</div><div class="toggle-desc">La consigne est lue à voix haute</div></div>
+          </div>
+          <div class="switch"><input type="checkbox" [(ngModel)]="config.audioConsigne" /><span class="slider"></span></div>
+        </label>
+        <label class="toggle-item">
+          <div class="toggle-info">
+            <span class="toggle-icon">📝</span>
+            <div><div class="toggle-title">Consigne texte visible</div><div class="toggle-desc">Affiche la consigne en texte</div></div>
+          </div>
+          <div class="switch"><input type="checkbox" [(ngModel)]="config.texteVisible" /><span class="slider"></span></div>
+        </label>
+        <label class="toggle-item">
+          <div class="toggle-info">
+            <span class="toggle-icon">🎉</span>
+            <div><div class="toggle-title">Son positif en cas de réussite</div><div class="toggle-desc">Effet sonore de félicitation</div></div>
+          </div>
+          <div class="switch"><input type="checkbox" [(ngModel)]="config.sonSucces" /><span class="slider"></span></div>
+        </label>
+        <label class="toggle-item">
+          <div class="toggle-info">
+            <span class="toggle-icon">🔇</span>
+            <div><div class="toggle-title">Son discret en cas d'erreur</div><div class="toggle-desc">Signal sonore doux sur erreur</div></div>
+          </div>
+          <div class="switch"><input type="checkbox" [(ngModel)]="config.sonErreur" /><span class="slider"></span></div>
+        </label>
+      </div>
+      <div class="field" style="margin-top:20px">
+        <label>
+          Volume général
+          <span class="range-value">{{ config.volumeGeneral }}</span><span class="range-unit">%</span>
+        </label>
+        <div class="range-track">
+          <input type="range" min="0" max="100" [(ngModel)]="config.volumeGeneral" />
+          <div class="range-fill" [style.width.%]="getPct(config.volumeGeneral, 0, 100)"></div>
+        </div>
+        <div class="range-bounds"><span>Muet</span><span>Max</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon card-icon-yellow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </div>
+        <h2>Adaptation visuelle</h2>
+      </div>
+      <div class="toggle-list">
+        <label class="toggle-item">
+          <div class="toggle-info"><span class="toggle-icon">🔡</span>
+            <div><div class="toggle-title">Grande taille de texte</div><div class="toggle-desc">Améliore la lisibilité</div></div>
+          </div>
+          <div class="switch"><input type="checkbox" [(ngModel)]="config.grandePolice" /><span class="slider"></span></div>
+        </label>
+        <label class="toggle-item">
+          <div class="toggle-info"><span class="toggle-icon">🌓</span>
+            <div><div class="toggle-title">Fort contraste</div><div class="toggle-desc">Couleurs plus marquées</div></div>
+          </div>
+          <div class="switch"><input type="checkbox" [(ngModel)]="config.fortContraste" /><span class="slider"></span></div>
+        </label>
+        <label class="toggle-item">
+          <div class="toggle-info"><span class="toggle-icon">✋</span>
+            <div><div class="toggle-title">Animations réduites</div><div class="toggle-desc">Limite les effets en mouvement</div></div>
+          </div>
+          <div class="switch"><input type="checkbox" [(ngModel)]="config.animationsReduites" /><span class="slider"></span></div>
+        </label>
+      </div>
+    </div>
+
+    <div class="card summary-card">
+      <div class="card-header">
+        <div class="card-icon card-icon-blue">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+          </svg>
+        </div>
+        <h2>Résumé de configuration</h2>
+      </div>
+      <div class="summary-grid">
+        <div class="summary-item"><span class="summary-label">Niveau</span><span class="summary-val">{{ summaryNiveau }}</span></div>
+        <div class="summary-item"><span class="summary-label">Mode</span><span class="summary-val">{{ summaryMode }}</span></div>
+        <div class="summary-item"><span class="summary-label">Temps réponse</span><span class="summary-val">{{ config.tempsReponse }} s</span></div>
+        <div class="summary-item"><span class="summary-label">Durée</span><span class="summary-val">{{ config.dureePartie }} min</span></div>
+        <div class="summary-item"><span class="summary-label">Volume</span><span class="summary-val">{{ config.volumeGeneral }}%</span></div>
+        <div class="summary-item"><span class="summary-label">Éléments</span><span class="summary-val">{{ config.nbElements }}</span></div>
+        <div class="summary-item"><span class="summary-label">Vitesse</span><span class="summary-val">{{ summaryVitesse }}</span></div>
+        <div class="summary-item"><span class="summary-label">Formes</span><span class="summary-val">▲{{ config.nbTriangles }} ●{{ config.nbCercles }} ■{{ config.nbRectangles }}</span></div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-save" (click)="save()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" *ngIf="!isSaved">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+            <polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>
+          </svg>
+          {{ isSaved ? '✔ Enregistré !' : 'Enregistrer' }}
+        </button>
+        <button type="button" class="btn btn-launch" (click)="launch()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          Lancer la séance
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" [class.show]="toastMsg">{{ toastMsg }}</div>

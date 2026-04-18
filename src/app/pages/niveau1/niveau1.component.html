@@ -1,0 +1,60 @@
+<app-header level="1" [score]="state.score"></app-header>
+
+<div class="main-layout">
+  <div class="center-zone">
+    <app-info-bar 
+      [text]="currentInstructionText"
+      [color]="currentInstructionColor"
+      [shape]="currentInstructionShape"
+      [isNoGo]="state.isNoGo"
+      [timerVisible]="isTimerVisible"
+      [timerValue]="state.timerVal"
+      [timerMax]="timerMax">
+    </app-info-bar>
+
+    <app-shape-grid #shapeGrid>
+      <app-feedback-box #feedbackBox></app-feedback-box>
+      <button id="btnNoGo" class="btn-nogo" 
+              [ngClass]="isNoGoActive ? 'btn-nogo--active' : 'btn-nogo--inactive'"
+              [disabled]="!isNoGoActive"
+              (click)="onNoGoClick()">
+        🚫 Je ne la vois pas !
+      </button>
+    </app-shape-grid>
+  </div>
+
+  <app-instruction-card [state]="state" (onNewGame)="resetGame()"></app-instruction-card>
+</div>
+
+<!-- OVERLAY PAUSE -->
+<div class="pause-overlay" *ngIf="isPauseVisible">
+  <div class="pause-card">
+    <div class="pause-icon">{{ currentPauseMessage.icon }}</div>
+    <div class="pause-title">{{ currentPauseMessage.title }}</div>
+    <div class="pause-sub">{{ currentPauseMessage.sub }}</div>
+    <div class="pause-breathe">Respire doucement…</div>
+    <button class="btn-resume" (click)="resumeFromPause()">▶ Je suis prêt(e) !</button>
+  </div>
+</div>
+
+<!-- OVERLAY FIN DE SESSION -->
+<div class="pause-overlay" *ngIf="isEndVisible">
+  <div class="pause-card end-card">
+    <div class="end-fireworks">
+      <div *ngFor="let c of endConfettis" class="end-confetti"
+           [style.left.%]="c.left" [style.background]="c.bg"
+           [style.animationDuration]="c.dur" [style.animationDelay]="c.del"
+           [style.borderRadius]="c.br">
+      </div>
+    </div>
+    <div class="pause-icon">🏆</div>
+    <div class="pause-title">Bravo, tu as fini !</div>
+    <div class="pause-sub">Tu as trouvé toutes les formes — tu es un(e) champion(ne) !</div>
+    <div class="end-stats">
+      <div class="end-stat">⭐ <span>{{ state.correct }}</span> bonnes réponses</div>
+      <div class="end-stat">🔥 Meilleure série : <span>{{ bestStreak }}</span></div>
+      <div class="end-stat">🎯 Score : <span>{{ state.score }}</span></div>
+    </div>
+    <button class="btn-resume btn-end-replay" (click)="resetGame()">🔄 Rejouer !</button>
+  </div>
+</div>

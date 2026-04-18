@@ -1,0 +1,59 @@
+<!-- Formes décoratives fond -->
+<div class="bg-shapes">
+  <svg class="bg-shape float-a" width="280" height="280" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#c8874a"/></svg>
+  <svg class="bg-shape float-b" width="200" height="200" viewBox="0 0 100 100"><rect x="8" y="8" width="84" height="84" rx="14" fill="#f04438"/></svg>
+  <svg class="bg-shape float-c" width="160" height="160" viewBox="0 0 100 100"><polygon points="50,6 94,92 6,92" fill="#3b82f6"/></svg>
+  <svg class="bg-shape float-a" width="220" height="220" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#22c55e"/></svg>
+  <svg class="bg-shape float-b" width="120" height="120" viewBox="0 0 100 100"><polygon points="50,6 94,92 6,92" fill="#fbbf24"/></svg>
+  <svg class="bg-shape float-c" width="180" height="180" viewBox="0 0 100 100"><rect x="8" y="8" width="84" height="84" rx="14" fill="#a855f7"/></svg>
+  <svg class="bg-shape float-a" width="140" height="140" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#ec4899"/></svg>
+</div>
+
+<div class="page">
+  <!-- Logo -->
+  <div class="hero">
+    <app-logo-header></app-logo-header>
+    <p class="tagline">Le jeu qui entraîne ta concentration et ton self-control ✨</p>
+    <app-shapes-showcase></app-shapes-showcase>
+  </div>
+
+  <!-- Card -->
+  <div class="card">
+    <p class="desc">
+      Trouve les bonnes formes et deviens un(e) <strong>champion(ne) du focus</strong> ! 🏆
+    </p>
+
+    <hr class="sep"/>
+
+    <!-- Boutons de jeu -->
+    <div class="nav-grid">
+      <a class="nav-btn btn-niveau1" routerLink="/niveau1" id="btn-niveau1">
+        <span class="nav-btn-icon">🟡</span>
+        <span class="nav-btn-label">Niveau 1</span>
+        <span class="nav-btn-sub">Facile</span>
+      </a>
+      <a class="nav-btn btn-niveau2" routerLink="/niveau2" id="btn-niveau2">
+        <span class="nav-btn-icon">🔴</span>
+        <span class="nav-btn-label">Niveau 2</span>
+        <span class="nav-btn-sub">Difficile</span>
+      </a>
+    </div>
+
+    <!-- Liens secondaires -->
+    <div class="secondary-nav">
+      <a class="link-secondary" routerLink="/stats" id="btn-stats">
+        📊 Statistiques
+      </a>
+      <span class="nav-dot">•</span>
+      <a class="link-secondary" routerLink="/dashboard" id="btn-dashboard">
+        🏠 Dashboard
+      </a>
+      <span class="nav-dot">•</span>
+      <a class="link-secondary" routerLink="/configuration" id="btn-config">
+        👩‍⚕️ Espace soignant
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="version">FocusKid v1.0</div>

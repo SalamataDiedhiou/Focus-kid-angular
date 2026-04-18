@@ -1,0 +1,818 @@
+/* ============================================================
+   niveau1.css — FocusKid · Niveau 1
+   Palette : beige clair · caramel · brun doux
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;600;700&display=swap');
+
+/* ---------- Design tokens ---------- */
+:root {
+    --beige:          #fdf6ee;
+    --beige-mid:      #f0e0c8;
+    --caramel:        #c8874a;
+    --caramel-light:  #e8a96e;
+    --brown:          #6b3f1f;
+    --brown-soft:     #9c6b3c;
+    --cream:          #fffaf3;
+    --orange:         #f97316;
+    --shadow:         rgba(140, 90, 40, 0.12);
+
+    /* Shape palette */
+    --shape-red:    #f04438;
+    --shape-blue:   #3b82f6;
+    --shape-yellow: #fbbf24;
+    --shape-green:  #22c55e;
+    --shape-purple: #a855f7;
+    --shape-orange: #f97316;
+    --shape-pink:   #ec4899;
+}
+
+/* ---------- Reset & base ---------- */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:host {
+    font-family: 'Nunito', sans-serif;
+    background: var(--beige);
+    height: 100%;
+    overflow: hidden;          /* container itself never scrolls */
+    display: flex;
+    flex-direction: column;
+}
+
+/* ============================================================
+   APP-HEADER
+   ============================================================ */
+.app-header {
+    background: var(--cream);
+    border-bottom: 3px solid var(--beige-mid);
+    padding: 0 2rem;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 16px var(--shadow);
+    position: relative;
+    z-index: 10;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--caramel);
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.logo-dot { color: var(--brown); }
+
+.header-center {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.level-badge {
+    background: var(--caramel);
+    color: white;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 6px 20px;
+    border-radius: 50px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 3px 10px rgba(200, 133, 74, 0.35);
+}
+
+.score-display {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--beige-mid);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-weight: 700;
+    color: var(--brown);
+    font-size: 1rem;
+}
+
+.header-tagline {
+    font-family: 'Baloo 2', cursive;
+    color: var(--brown-soft);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+/* ============================================================
+   MAIN LAYOUT
+   ============================================================ */
+.main-layout {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    flex: 1;
+    min-height: 0;             /* lets flex children shrink below content size */
+    overflow: hidden;
+}
+
+/* ---------- Center zone ---------- */
+.center-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem;
+    gap: 1rem;
+    overflow: hidden;
+    height: 100%;
+    min-height: 0;
+}
+
+/* Largeur fixe centrée pour la consigne et l'aire de jeu */
+.top-bar,
+.game-area {
+    width: 780px;
+    max-width: 100%;
+}
+
+/* ============================================================
+   INFO-BAR (instruction + timer)
+   ============================================================ */
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-shrink: 0;
+    width: 100%;
+    max-width: 900px;
+}
+
+.instruction-box {
+    background: var(--cream);
+    border: 2.5px solid var(--beige-mid);
+    border-radius: 20px;
+    padding: 14px 28px;
+    box-shadow: 0 4px 16px var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+.instruction-icon { font-size: 1.8rem; }
+.instruction-text {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--brown);
+}
+.instruction-highlight {
+    display: inline-block;
+    transition: color 0.3s;
+}
+
+/* Timer */
+.timer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 110px;
+}
+.timer-circle   { width: 80px; height: 80px; position: relative; }
+.timer-svg      { width: 80px; height: 80px; transform: rotate(-90deg); }
+.timer-bg       { fill: none; stroke: var(--beige-mid); stroke-width: 6; }
+.timer-arc {
+    fill: none;
+    stroke: var(--caramel);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 188.5;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1s linear, stroke 0.5s;
+}
+.timer-text {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--brown);
+}
+
+/* ============================================================
+   GAME AREA  (ShapeGrid)
+   ============================================================ */
+.game-area {
+    flex: 1;
+    background: var(--cream);
+    border-radius: 28px;
+    border: 3px solid var(--beige-mid);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 6px 32px var(--shadow), inset 0 0 60px rgba(245, 233, 214, 0.4);
+    width: 100%;
+    max-width: 900px;
+}
+.game-area::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+            radial-gradient(circle at 20% 80%, rgba(200,133,74,0.04) 0%, transparent 50%),
+            radial-gradient(circle at 80% 20%, rgba(200,133,74,0.04) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ---------- Floating shapes ---------- */
+/* Mise en valeur cible après 3 erreurs */
+.shape.target-highlight {
+    filter: drop-shadow(0 0 16px rgba(200, 135, 74, 0.9))
+    drop-shadow(0 0 32px rgba(200, 135, 74, 0.5)) !important;
+    animation: targetPulse 0.8s ease-in-out infinite !important;
+}
+@keyframes targetPulse {
+    0%, 100% { filter: drop-shadow(0 0 12px rgba(200,135,74,0.8)); }
+    50%       { filter: drop-shadow(0 0 28px rgba(200,135,74,1));   }
+}
+
+shape-item {
+    display: block;
+    position: absolute;
+    cursor: pointer;
+}
+
+.shape {
+    position: absolute;
+    cursor: pointer;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,0.10));
+    z-index: 2;
+    user-select: none;
+    transition: transform 0.2s cubic-bezier(.34,1.56,.64,1),
+    filter 0.2s,
+    opacity 0.3s;
+}
+.shape:hover {
+    transform: scale(1.12) !important;
+    filter: drop-shadow(0 12px 24px rgba(0,0,0,0.18));
+}
+.shape.correct-flash { animation: correctPop 0.5s ease forwards; }
+.shape.wrong-flash   { animation: wrongShake 0.4s ease; }
+
+@keyframes float {
+    0%   { transform: translateY(0px)   rotate(0deg); }
+    100% { transform: translateY(-10px) rotate(2deg); }
+}
+@keyframes correctPop {
+    0%   { transform: scale(1);                        opacity: 1; }
+    40%  { transform: scale(1.4) rotate(10deg);        opacity: 1; }
+    100% { transform: scale(0);                        opacity: 0; }
+}
+@keyframes wrongShake {
+    0%,100% { transform: translateX(0);   }
+    25%     { transform: translateX(-10px); }
+    75%     { transform: translateX(10px);  }
+}
+
+/* ---------- Confetti ---------- */
+.confetti-piece {
+    position: absolute;
+    width: 10px; height: 10px;
+    border-radius: 2px;
+    z-index: 30;
+    pointer-events: none;
+    animation: confettiFall linear forwards;
+}
+@keyframes confettiFall {
+    0%   { opacity: 1; transform: translateY(-20px) rotate(0deg); }
+    100% { opacity: 0; transform: translateY(300px) rotate(720deg); }
+}
+
+/* ============================================================
+   FEEDBACK BOX
+   ============================================================ */
+.feedback-box {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: white;
+    border-radius: 20px;
+    padding: 14px 32px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.3rem;
+    font-weight: 700;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.14);
+    transition: transform 0.4s cubic-bezier(.34,1.56,.64,1), opacity 0.3s;
+    opacity: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+.feedback-box.show    { transform: translateX(-50%) translateY(0); opacity: 1; }
+.feedback-box.success { border: 3px solid var(--shape-green); color: #3a8a4a; background: #f0faf2; }
+.feedback-box.error   { border: 3px solid var(--shape-red);   color: #a03030; background: #fff2f2; }
+
+/* ============================================================
+   SIDEBAR  (InstructionCard)
+   ============================================================ */
+.sidebar {
+    background: var(--cream);
+    border-left: 3px solid var(--beige-mid);
+    padding: 1.5rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    overflow-y: auto;          /* scrolls when content is taller than viewport */
+    height: 100%;              /* fill the grid row fully so overflow kicks in */
+}
+
+.sidebar-section {
+    background: var(--beige);
+    border-radius: 20px;
+    padding: 1.2rem;
+    border: 2px solid var(--beige-mid);
+    border-left: 4px solid var(--caramel);
+}
+
+.sidebar-title {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    color: var(--brown-soft);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+}
+
+/* Stars */
+.stars-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.star {
+    font-size: 1.6rem;
+    filter: grayscale(1) opacity(0.35);
+    transition: transform 0.3s cubic-bezier(.34,1.56,.64,1), filter 0.3s;
+}
+.star.earned {
+    filter: none;
+    animation: starPop 0.4s ease;
+}
+@keyframes starPop {
+    0%   { transform: scale(0) rotate(-20deg); }
+    60%  { transform: scale(1.3) rotate(5deg); }
+    100% { transform: scale(1)   rotate(0deg); }
+}
+
+/* Progress bar */
+.progress-label {
+    font-size: 0.9rem;
+    color: var(--brown-soft);
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+}
+.progress-track {
+    background: var(--beige-mid);
+    border-radius: 50px;
+    height: 16px;
+    overflow: hidden;
+}
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--caramel-light), var(--caramel));
+    border-radius: 50px;
+    transition: width 0.6s cubic-bezier(.34,1.56,.64,1);
+}
+
+/* Badges */
+.badges-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+.badge {
+    background: var(--cream);
+    border: 2px solid var(--beige-mid);
+    border-radius: 14px;
+    padding: 10px 6px;
+    text-align: center;
+    transition: all 0.3s;
+}
+.badge.earned-badge {
+    border-color: var(--caramel-light);
+    background: #fff8f0;
+    box-shadow: 0 3px 12px rgba(200,133,74,0.18);
+}
+.badge-icon {
+    font-size: 1.8rem;
+    filter: grayscale(1) opacity(0.4);
+    transition: filter 0.3s;
+}
+.badge.earned-badge .badge-icon { filter: none; }
+.badge-name {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--brown-soft);
+    margin-top: 4px;
+}
+
+/* Stats */
+.stats-row      { display: flex; flex-direction: column; gap: 8px; }
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95rem;
+    color: var(--brown-soft);
+    font-weight: 600;
+}
+.stat-val {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    color: var(--caramel);
+    font-size: 1.1rem;
+}
+
+/* Reset button */
+.btn-new {
+    background: linear-gradient(135deg, var(--caramel-light), var(--caramel));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 0;
+    width: 100%;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(200,133,74,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.5px;
+}
+.btn-new:hover  { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(200,133,74,0.45); }
+.btn-new:active { transform: translateY(1px);  }
+
+/* ── Bouton Pause ── */
+.btn-pause {
+    background: var(--beige-mid);
+    color: var(--brown);
+    border: 2px solid var(--caramel-light);
+    border-radius: 50px;
+    padding: 10px 0;
+    width: 100%;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.5px;
+}
+.btn-pause:hover  { background: var(--caramel-light); color: white; transform: translateY(-1px); }
+.btn-pause:active { transform: translateY(1px); }
+
+/* ── Overlay de pause automatique ── */
+.pause-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(253, 246, 237, 0.92);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeInOverlay 0.4s ease;
+}
+.pause-overlay.hidden { display: none; }
+
+@keyframes fadeInOverlay {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.pause-card {
+    background: var(--cream);
+    border: 3px solid var(--caramel-light);
+    border-radius: 32px;
+    padding: 3rem 4rem;
+    text-align: center;
+    box-shadow: 0 16px 48px rgba(120, 70, 20, 0.15);
+    animation: cardSlideUp 0.4s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes cardSlideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+}
+
+.pause-icon {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 0.5rem;
+    animation: iconBounce 0.6s cubic-bezier(.34,1.56,.64,1) 0.2s both;
+}
+@keyframes iconBounce {
+    from { transform: scale(0) rotate(-15deg); }
+    to   { transform: scale(1) rotate(0deg);   }
+}
+
+.pause-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--brown);
+    margin-bottom: 0.4rem;
+}
+.pause-sub {
+    font-size: 1.15rem;
+    color: var(--brown-soft);
+    margin-bottom: 1.5rem;
+    max-width: 380px;
+    line-height: 1.6;
+}
+
+/* Animation de respiration — guide visuel calme */
+.pause-breathe {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1rem;
+    color: var(--caramel);
+    font-weight: 600;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.pause-breathe::before {
+    content: '✨';
+    font-size: 1.4rem;
+    display: inline-block;
+    animation: breatheCircle 4s ease-in-out infinite;
+}
+@keyframes breatheCircle {
+    0%, 100% { transform: scale(0.85); opacity: 0.6; }
+    50%       { transform: scale(1.2);  opacity: 1;   }
+}
+
+.btn-resume {
+    background: linear-gradient(135deg, var(--caramel-light), var(--caramel));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 40px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(200,133,74,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-resume:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(200,133,74,0.45); }
+
+/* ── Stage dots ── */
+.stage-dots {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    justify-content: center;
+}
+.stage-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--beige-mid);
+    border: 2px solid var(--caramel-light);
+    transition: background 0.4s, transform 0.3s;
+}
+.stage-dot.active {
+    background: var(--caramel);
+    transform: scale(1.2);
+}
+
+/* ── Stats TDAH : succès mis en avant ── */
+.highlight-stat span { font-weight: 800; }
+.highlight-stat .stat-val { font-size: 1.3rem; color: var(--caramel); }
+.soft-stat { opacity: 0.55; }
+.stat-val.soft { color: var(--brown-soft); font-size: 0.95rem; }
+
+/* ── Timer label sous le cercle ── */
+.timer-label {
+    font-size: 0.75rem;
+    color: var(--brown-soft);
+    font-weight: 600;
+    margin-top: 4px;
+    text-align: center;
+}
+
+/* ── Badge pop animation ── */
+@keyframes badgePop {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.25) rotate(5deg); }
+    100% { transform: scale(1); }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   APERÇU VISUEL DE LA CIBLE (info-bar) — centré
+   ══════════════════════════════════════════════════════════════ */
+
+/* Override : colonne centrée */
+.instruction-box {
+    flex-direction: row !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 20px !important;
+    text-align: left;
+    width: 100%;
+    box-sizing: border-box;
+}
+.instruction-icon { display: none; }
+
+.target-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.target-preview svg {
+    display: block;
+    filter: drop-shadow(0 3px 8px rgba(0,0,0,0.13));
+    animation: previewPulse 2s ease-in-out infinite;
+}
+@keyframes previewPulse {
+    0%, 100% { transform: scale(1);    }
+    50%       { transform: scale(1.08); }
+}
+
+.target-label-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+.instruction-text {
+    font-size: 0.95rem;
+    color: var(--brown-soft);
+    font-weight: 600;
+}
+.instruction-highlight {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.6rem;
+    font-weight: 800;
+    display: block;
+    transition: color 0.3s;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   BOUTON NO-GO
+   ══════════════════════════════════════════════════════════════ */
+.btn-nogo {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 14px 32px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(.34,1.56,.64,1);
+    white-space: nowrap;
+}
+
+/* Inactif (manche GO) : discret, pas mis en avant */
+.btn-nogo--inactive {
+    background: var(--beige-mid);
+    color: var(--brown-soft);
+    border: 2px dashed var(--caramel-light);
+    opacity: 0.5;
+    transform: translateX(-50%) scale(0.92);
+    pointer-events: none;
+}
+
+/* Actif (toujours cliquable) : visible mais pas criard */
+.btn-nogo--active {
+    background: var(--cream);
+    color: var(--brown);
+    border: 2.5px solid var(--caramel-light);
+    box-shadow: 0 4px 16px var(--shadow);
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+    pointer-events: auto;
+}
+.btn-nogo--active:hover {
+    background: var(--caramel-light);
+    color: white;
+    transform: translateX(-50%) scale(1.05);
+    box-shadow: 0 8px 24px rgba(200,133,74,0.35);
+}
+
+/* ── Signal visuel NO-GO dans la consigne ── */
+.nogo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #fff0f0;
+    border: 2px solid #e8635a;
+    border-radius: 50px;
+    padding: 3px 12px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #c0392b;
+    animation: nogoBadgePulse 1.5s ease-in-out infinite;
+}
+@keyframes nogoBadgePulse {
+    0%, 100% { transform: scale(1);    }
+    50%       { transform: scale(1.05); }
+}
+/* ══════════════════════════════════════════════════════════════
+   BARRE "AVANT LA PAUSE" (sidebar)
+   ══════════════════════════════════════════════════════════════ */
+.pause-progress-section {
+    border: 2.5px solid var(--caramel-light);
+    background: #fff8f0;
+}
+
+.pause-stars-row {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 8px;
+    font-size: 1.5rem;
+}
+.pause-star        { opacity: 0.3; transition: opacity 0.3s, transform 0.3s; }
+.pause-star.filled {
+    opacity: 1;
+    animation: starPop 0.4s cubic-bezier(.34,1.56,.64,1);
+}
+
+.pause-progress-hint {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--brown-soft);
+    font-weight: 600;
+}
+.pause-progress-hint strong { color: var(--caramel); font-size: 1rem; }
+
+/* ══════════════════════════════════════════════════════════════
+   ÉCRAN DE FIN DE SESSION
+   ══════════════════════════════════════════════════════════════ */
+.end-card {
+    position: relative;
+    overflow: hidden;
+    padding-top: 2rem;
+}
+
+.end-fireworks {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 8px;
+    pointer-events: none;
+}
+.end-confetti {
+    position: absolute;
+    top: 0;
+    width: 10px; height: 10px;
+    animation: endFall linear forwards;
+}
+@keyframes endFall {
+    0%   { opacity: 1; transform: translateY(0)    rotate(0deg);   }
+    100% { opacity: 0; transform: translateY(200px) rotate(720deg); }
+}
+
+.end-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--beige-mid);
+    border-radius: 16px;
+    padding: 1rem 1.5rem;
+    margin: 1.2rem 0 1.8rem;
+}
+.end-stat {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--brown);
+}
+.end-stat span {
+    color: var(--caramel);
+    font-size: 1.2rem;
+}
+
+.btn-end-replay {
+    font-size: 1.3rem;
+    padding: 16px 48px;
+    animation: replayPulse 2s ease-in-out infinite;
+}
+@keyframes replayPulse {
+    0%, 100% { box-shadow: 0 6px 20px rgba(200,133,74,0.35); }
+    50%       { box-shadow: 0 10px 32px rgba(200,133,74,0.6); }
+}
